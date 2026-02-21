@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>storage</title>
+</head>
+
+<body>
+    <h1>simple storage app</h1>
+
+    <div>
+        <h3>login (cookies)</h3>
+        <input type="text" id="username" placeholder="Enter your name">
+        <button onclick="login()" id="loginButton">login</button>
+        <button onclick="logout()" id="logoutButton">logout</button>
+        <p id="greeting"></p>
+    </div>
+    <script>
+        function login() {
+            const name = document.getElementById('username').value;
+            document.cookie = "username=" + name + "; path=/;";
+            showusername();
+        }
+        function showusername() {
+            const user = getcookie()
+            if (user) document.getElementById('greeting').innerText = `welcome ` + user;
+        }
+        function getcookie() {
+            return cookies = document.cookie.split('=')[1];
+
+        }
+
+        function logout() {
+            document.getElementById('greeting').innerText = '';
+
+        }
+    </script>
+
+
+    <div>
+        <h3>dark mode (local)</h3>
+        <button onclick="toggleDarkMode()">change mode</button>
+    </div>
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        window.onload = function () {
+            if (localStorage.getItem("darkMode") === "enabled") {
+                document.body.classList.add("dark-mode");
+            }
+        };
+    </script>
+
+    <div>
+        <h3>visit counter (session)</h3>
+        <p id="counter"></p>
+    </div>
+    <script>
+        let count = sessionStorage.getItem('visitCount') || 0;
+        count++;
+        sessionStorage.setItem('visitCount', count);
+        document.getElementById('counter').innerText = "Visit count: " + count;
+    </script>
+
+
+</body>
+
+</html>
